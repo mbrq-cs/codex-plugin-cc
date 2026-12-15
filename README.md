@@ -161,8 +161,9 @@ Ask Codex to redesign the database connection to be more resilient.
 
 **Notes:**
 
-- Codex-specific `model / effort` notation selects the delegated run: `sol` = `gpt-6.1-sol`, `astra` = `gpt-6-astra`, `terra` = `gpt-5.6-terra`, and `luna` = `gpt-5.6-luna`. Explicitly versioned IDs pass through unchanged.
-- User-specified model and effort override the applicable skill, workflow, or agent configuration. Unspecified values fall back to `sol / medium`. This notation does not change the Claude forwarding agent's model.
+- Codex-specific `model / effort` notation selects the delegated run: `sol` = `gpt-6.2-sol`, `astra` = `gpt-6.3-astra`, `terra` = `gpt-5.6-terra`, and `luna` = `gpt-5.6-luna`. Explicitly versioned IDs pass through unchanged.
+- User-specified model and effort override the applicable skill, workflow, or agent configuration. The default is `sol / medium`. This notation does not change the Claude forwarding agent's model.
+- To change the default model for delegated tasks, add `export CODEX_CLAUDE_CODE_PLUGIN_MODEL=astra` to `~/.bashrc` and launch Claude Code from a new Bash session. Use any alias above or a full model ID. An unset or blank value selects Sol. Explicit selections and workflow settings take precedence. Review commands are unaffected.
 - follow-up delegation requests can continue the latest Codex task in the repo
 
 ### `/codex:transfer`

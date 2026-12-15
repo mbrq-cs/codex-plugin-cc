@@ -112,7 +112,7 @@ test("delegate command absorbs continue semantics", () => {
   assert.match(delegate, /Skip the resume-candidate lookup and question/);
   assert.match(agent, /never infer `--resume-last` for this request/);
   assert.match(runtimeSkill, /`--ephemeral`, pass it to `task` as a flag/);
-  for (const [alias, model] of Object.entries({ sol: "gpt-6.1-sol", astra: "gpt-6-astra", terra: "gpt-5.6-terra", luna: "gpt-5.6-luna" })) {
+  for (const [alias, model] of Object.entries({ sol: "gpt-6.2-sol", astra: "gpt-6.3-astra", terra: "gpt-5.6-terra", luna: "gpt-5.6-luna" })) {
     assert.ok(delegate.includes("| `" + alias + "` | `" + model + "` |"));
   }
   assert.match(delegate, /preserve explicitly versioned model IDs unchanged/i);

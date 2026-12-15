@@ -17,12 +17,12 @@ The user may select Codex with `{{model}} / {{effort}}` notation, such as `sol /
 
 | Alias | Codex model ID |
 | --- | --- |
-| `sol` | `gpt-6.1-sol` |
-| `astra` | `gpt-6-astra` |
+| `sol` | `gpt-6.2-sol` |
+| `astra` | `gpt-6.3-astra` |
 | `terra` | `gpt-5.6-terra` |
 | `luna` | `gpt-5.6-luna` |
 
-Pass explicitly versioned model IDs through unchanged. Resolve model and effort independently: the user's choice wins, then the workflow's own configuration, then `sol / medium`. Accepted efforts are `none`, `minimal`, `low`, `medium`, `high`, and `xhigh`, but `gpt-6.1-sol` and `gpt-6-astra` don't support `none` or `minimal`; if the user pairs them, ask for a supported effort before dispatch rather than changing it silently.
+Pass explicitly versioned model IDs through unchanged. Resolve model and effort independently: the user's choice wins, then the workflow's own configuration. When no model is specified, omit `--model` so the task runtime uses `CODEX_CLAUDE_CODE_PLUGIN_MODEL` (alias or full ID, default `sol`). Default the effort to `medium`. For `none` or `minimal` with no specified model, check the inherited default with `node -p 'process.env.CODEX_CLAUDE_CODE_PLUGIN_MODEL?.trim() || "sol"'` and expand aliases before validating compatibility. Accepted efforts are `none`, `minimal`, `low`, `medium`, `high`, and `xhigh`, but `gpt-6.2-sol` and `gpt-6.3-astra` don't support `none` or `minimal`; if the user pairs them, ask for a supported effort before dispatch rather than changing it silently.
 
 ## Structured output
 

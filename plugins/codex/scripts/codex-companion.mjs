@@ -99,6 +99,17 @@ function outputCommandResult(payload, rendered, asJson) {
   outputResult(asJson ? payload : rendered, asJson);
 }
 
+function defaultTaskModel() {
+  const selection = normalizeRequestedModel(process.env.CODEX_CLAUDE_CODE_PLUGIN_MODEL) ?? "sol";
+  const aliases = new Map([
+    ["sol", "gpt-6.2-sol"],
+    ["astra", "gpt-6.3-astra"],
+    ["terra", "gpt-5.6-terra"],
+    ["luna", "gpt-5.6-luna"]
+  ]);
+  return aliases.get(selection) ?? selection;
+}
+
 function normalizeRequestedModel(model) {
   if (model == null) {
     return null;
@@ -775,7 +786,7 @@ async function handleTask(argv) {
 
   const cwd = resolveCommandCwd(options);
   const workspaceRoot = resolveCommandWorkspace(options);
-  const model = normalizeRequestedModel(options.model);
+  const model = normalizeRequestedModel(options.model) ?? defaultTaskModel();
   const effort = normalizeReasoningEffort(options.effort);
   const prompt = readTaskPrompt(cwd, options, positionals);
 

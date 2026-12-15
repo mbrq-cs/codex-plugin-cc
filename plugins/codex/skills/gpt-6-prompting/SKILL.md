@@ -1,6 +1,6 @@
 ---
 name: gpt-6-prompting
-description: Internal guidance for composing Codex prompts for GPT-6.1 Sol and GPT-6 Astra coding, review, diagnosis, and research tasks
+description: Internal guidance for composing Codex prompts for GPT-6.2 Sol and GPT-6.3 Astra coding, review, diagnosis, and research tasks
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 Use this skill when `codex:codex-delegate` needs to shape a request for Codex. Draft only from the supplied context; the forwarding agent does not inspect the repository or solve the task.
 
-This guidance applies to `gpt-6.1-sol` and `gpt-6-astra`. It follows [OpenAI's GPT-6 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices), checked on 2026-10-19. That guidance describes behavior observed with Astra and recommends evaluating it on the chosen model and workload; it does not establish identical behavior on Sol.
+This guidance applies to `gpt-6.2-sol` and `gpt-6.3-astra`. It follows [OpenAI's GPT-6 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices), checked on 2026-10-19. At the time, the guidance described behavior observed with Astra and recommended evaluating it on the chosen model and workload. Evaluate these prompts separately on each model version.
 
 ## Compose the request
 
@@ -22,8 +22,8 @@ Use XML blocks as this plugin's prompt convention, not as a model requirement. P
 
 ## Model and effort controls
 
-- Keep model selection separate from prompt drafting. Preserve the caller's resolved Codex flags; `/codex:delegate` defines alias notation and precedence. User choices override the applicable skill, workflow, or agent configuration; only otherwise unspecified values fall back to `gpt-6.1-sol` and `medium`.
-- Pass explicit `gpt-6.1-sol` and `gpt-6-astra` model IDs through unchanged. Preserve other explicitly requested models as well.
+- Keep model selection separate from prompt drafting. Preserve the caller's resolved Codex flags; `/codex:delegate` defines alias notation and precedence. User choices override the applicable skill, workflow, or agent configuration. When no model is specified, omit `--model` so the task runtime uses `CODEX_CLAUDE_CODE_PLUGIN_MODEL` (alias or full ID, default `sol`). Default the effort to `medium`.
+- Pass explicit `gpt-6.2-sol` and `gpt-6.3-astra` model IDs through unchanged. Preserve other explicitly requested models as well.
 - Both target models require reasoning: `none` and `minimal` are not supported. If the user explicitly combines either target with an unsupported effort, the calling command should resolve that choice before dispatching the forwarding agent; preserve the requested values rather than silently substituting one.
 - The plugin currently accepts `low`, `medium`, `high`, and `xhigh` for these models. API support for additional effort levels does not imply this runtime accepts them. Keep runtime flags outside the prompt text.
 

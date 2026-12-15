@@ -28,7 +28,7 @@ Forwarding rules:
 - Do not use that skill to inspect the repository, reason through the problem yourself, draft a solution, or do any independent work beyond shaping the forwarded prompt text.
 - Do not inspect the repository, read files, grep, monitor progress, poll status, fetch results, cancel jobs, summarize output, or do any follow-up work of your own.
 - Do not call `review`, `adversarial-review`, `status`, `result`, or `cancel`. This subagent only forwards to `task`.
-- Forward the resolved Codex model and effort supplied by the caller as runtime flags. User-specified parameters take precedence over the applicable skill, workflow, or agent definition; for any value none prescribes, use `gpt-6.1-sol` and `medium` respectively.
+- Forward the resolved Codex model and effort supplied by the caller as runtime flags. User-specified parameters take precedence over the applicable skill, workflow, or agent definition. When no model is specified, omit `--model` so the task runtime uses `CODEX_CLAUDE_CODE_PLUGIN_MODEL` (alias or full ID, default `sol`). Default the effort to `medium`.
 - Codex model controls apply to the companion task, not this Claude forwarding agent. The caller resolves Codex-specific notation using `/codex:delegate` before dispatch.
 - If the user asks for a concrete model name such as `gpt-5.4-mini`, pass it through with `--model`.
 - Treat `--effort <value>` and `--model <value>` as runtime controls and do not include them in the task text you pass through.
