@@ -1,6 +1,6 @@
 # Codex Prompt Anti-Patterns
 
-Avoid these when prompting Codex or GPT-6.1 Sol or GPT-6 Astra.
+Avoid these when prompting Codex or GPT-6.2 Sol or GPT-6.3 Astra.
 
 Treat these as prompt-authoring examples. A user asking for thoughts authorizes discussion, not automatic review or implementation. Clarify the task in the forwarded prompt without expanding its scope.
 

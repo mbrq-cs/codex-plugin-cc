@@ -18,8 +18,8 @@ Execution rules:
 - Use `task` for every delegation request, including diagnosis, planning, research, and explicit fix requests.
 - You may use the `gpt-6-prompting` skill to rewrite the user's request into a tighter Codex prompt before the single `task` call.
 - Prompt drafting and writing the prompt input file with `Write` are the only Claude-side preparation allowed. Pass the file with `--prompt-file`; keep task prose out of shell command text. Do not inspect the repo, solve the task yourself, or add independent analysis outside the forwarded prompt text.
-- Forward the resolved Codex model and effort supplied by the caller. User-specified parameters take precedence over the applicable skill, workflow, or agent definition; fill only unspecified values with `gpt-6.1-sol` and `medium` respectively. Keep these controls separate from the Claude forwarding agent's model.
-- For `gpt-6.1-sol` or `gpt-6-astra`, use the model and effort compatibility rules in `gpt-6-prompting` before forwarding an explicit effort.
+- Forward the resolved Codex model and effort supplied by the caller. User-specified parameters take precedence over the applicable skill, workflow, or agent definition. When no model is specified, omit `--model` so the task runtime uses `CODEX_CLAUDE_CODE_PLUGIN_MODEL` (alias or full ID, default `sol`). Default the effort to `medium`. Keep these controls separate from the Claude forwarding agent's model.
+- For `gpt-6.2-sol` or `gpt-6.3-astra`, use the model and effort compatibility rules in `gpt-6-prompting` before forwarding an explicit effort.
 - Default to a write-capable Codex run by adding `--write` unless the user explicitly asks for read-only behavior or only wants review, diagnosis, or research without edits.
 
 Command selection:

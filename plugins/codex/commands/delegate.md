@@ -17,16 +17,16 @@ Interpret `{{model}} / {{effort}}` (for example, `sol / medium`) as the model an
 
 | Alias | Codex model ID |
 | --- | --- |
-| `sol` | `gpt-6.1-sol` |
-| `astra` | `gpt-6-astra` |
+| `sol` | `gpt-6.2-sol` |
+| `astra` | `gpt-6.3-astra` |
 | `terra` | `gpt-5.6-terra` |
 | `luna` | `gpt-5.6-luna` |
 
 - Expand these aliases in selection notation and `--model`; preserve explicitly versioned model IDs unchanged. Interpret notation only when it requests model selection, not inside quoted task content, paths, or examples to analyze.
-- Resolve model and effort independently: user-specified parameters take precedence, followed by the applicable skill, workflow, or agent definition. Use `sol / medium` only for values none of those prescribes. If explicit flags and notation conflict, ask which selection to use rather than silently choosing.
-- Convert the resolved selection to `--model <full-model-id> --effort <effort>` in the forwarded request, removing selection notation from task text. Include applicable configuration from the calling workflow in the handoff so the forwarding agent does not need to infer it.
+- Resolve model and effort independently: user-specified parameters take precedence, followed by the applicable skill, workflow, or agent definition. When no model is specified, omit `--model` so the task runtime uses `CODEX_CLAUDE_CODE_PLUGIN_MODEL` (alias or full ID, default `sol`). Default the effort to `medium`. For `none` or `minimal` with no specified model, check the inherited default with `node -p 'process.env.CODEX_CLAUDE_CODE_PLUGIN_MODEL?.trim() || "sol"'` and expand aliases before validating compatibility. If explicit flags and notation conflict, ask which selection to use rather than silently choosing.
+- Include `--effort <effort>` and any explicitly selected or configured `--model <full-model-id>` in the forwarded request, removing selection notation from task text. Include applicable configuration from the calling workflow in the handoff so the forwarding agent does not need to infer it.
 - These controls select Codex through the companion runtime. Keep the Claude forwarding agent's own model as defined in its frontmatter; do not apply Codex aliases to Claude's `Agent` model parameter.
-- Example: `/codex:delegate astra / high investigate the regression` forwards `--model gpt-6-astra --effort high` with task text `investigate the regression`.
+- Example: `/codex:delegate astra / high investigate the regression` forwards `--model gpt-6.3-astra --effort high` with task text `investigate the regression`.
 
 Execution mode:
 
@@ -37,7 +37,7 @@ Execution mode:
 - If neither flag is present, default to foreground.
 - `--background` and `--wait` are execution flags for Claude Code. Do not forward them to `task`, and do not treat them as part of the natural-language task text.
 - `--model` and `--effort` are runtime-selection flags. Preserve them for the forwarded `task` call, but do not treat them as part of the natural-language task text.
-- Before dispatch, if the user explicitly pairs `gpt-6.1-sol` or `gpt-6-astra` with `none` or `minimal`, explain that the model does not support that effort and ask for one of `low`, `medium`, `high`, or `xhigh`. These are the efforts supported by both the target models and this plugin. Validate the resolved selection, including aliases and inherited values, before dispatch. If an effort is outside the plugin's accepted values, explain the limitation and ask for a supported value; do not silently downgrade it.
+- Before dispatch, if the user explicitly pairs `gpt-6.2-sol` or `gpt-6.3-astra` with `none` or `minimal`, explain that the model does not support that effort and ask for one of `low`, `medium`, `high`, or `xhigh`. These are the efforts supported by both the target models and this plugin. Validate the resolved selection, including aliases and inherited values, before dispatch. If an effort is outside the plugin's accepted values, explain the limitation and ask for a supported value; do not silently downgrade it.
 - If the request includes `--ephemeral`, forward it to `task` as a runtime flag, remove it from task text, and start a fresh non-persistent Codex thread. Skip the resume-candidate lookup and question. Reject combining it with `--resume` or `--resume-last`; `--fresh` is compatible. Plugin job results and logs remain available, but the Codex conversation cannot be resumed later.
 - If the request includes `--resume`, do not ask whether to continue. The user already chose.
 - If the request includes `--fresh`, do not ask whether to continue. The user already chose.

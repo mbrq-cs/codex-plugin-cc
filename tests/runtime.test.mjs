@@ -763,6 +763,22 @@ test("task --fresh is treated as routing control and does not leak into the prom
   assert.equal(fakeState.lastTurnStart.prompt, "diagnose the flaky test");
 });
 
+test("task resolves default aliases, full model IDs and blank settings", () => {
+  const repo = makeTempDir();
+  const binDir = makeTempDir();
+  installFakeCodex(binDir);
+  initGitRepo(repo);
+  for (const [selection, expected] of [["astra", "gpt-6.3-astra"], ["gpt-5.4-mini", "gpt-5.4-mini"], [" ", "gpt-6.2-sol"]]) {
+    const result = run("node", [SCRIPT, "task", "--fresh", "inspect this repo"], {
+      cwd: repo,
+      env: { ...buildEnv(binDir), CODEX_CLAUDE_CODE_PLUGIN_MODEL: selection }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const state = JSON.parse(fs.readFileSync(path.join(binDir, "fake-codex-state.json"), "utf8"));
+    assert.equal(state.lastTurnStart.model, expected);
+  }
+});
+
 test("task forwards model selection and reasoning effort to app-server turn/start", () => {
   const repo = makeTempDir();
   const binDir = makeTempDir();
@@ -773,14 +789,14 @@ test("task forwards model selection and reasoning effort to app-server turn/star
   run("git", ["add", "README.md"], { cwd: repo });
   run("git", ["commit", "-m", "init"], { cwd: repo });
 
-  const result = run("node", [SCRIPT, "task", "--model", "gpt-6.1-sol", "--effort", "low", "diagnose the failing test"], {
+  const result = run("node", [SCRIPT, "task", "--model", "gpt-6.2-sol", "--effort", "low", "diagnose the failing test"], {
     cwd: repo,
-    env: buildEnv(binDir)
+    env: { ...buildEnv(binDir), CODEX_CLAUDE_CODE_PLUGIN_MODEL: "astra" }
   });
 
   assert.equal(result.status, 0, result.stderr);
   const fakeState = JSON.parse(fs.readFileSync(statePath, "utf8"));
-  assert.equal(fakeState.lastTurnStart.model, "gpt-6.1-sol");
+  assert.equal(fakeState.lastTurnStart.model, "gpt-6.2-sol");
   assert.equal(fakeState.lastTurnStart.effort, "low");
 });
 
